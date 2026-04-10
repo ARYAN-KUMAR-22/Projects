@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomePage</title>
+    <link rel="stylesheet" href="./index.css">
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="navbar">
+            <div class="logo"><span class="colored">Uni</span>Event</div>
+            <div class="menu">
+                <ul class="options">
+                    <li><a href="./index.html">Home</a></li>
+                    <li><a href="#events">Event</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="login">
+                <a href="./components/login.html" class="login-btn">Login</a>
+            </div>
+        </div>
+
+        <div class="poster"> </div>
+
+        <div class="eventSection" id="event">
+            <div class="heading">
+                <h2 id="events">Upcoming Events</h2>
+                <div class="scrollMsg">Swipe for more</div>
+            </div>
+            <div class="eventCards"> </div>
+        </div>
+
+        <section class="about" id="about">
+            <div class="acontainer">
+                <div class="acontent">
+                    <span class="title">Empowering Campus Life</span>
+                    <h2>About UniEvent</h2>
+                    <p>
+                        UniEvent is the central nervous system for campus engagement. Our mission is to bridge the gap
+                        between student aspiration and university resources. Are you searching for the latest tech
+                        hackathon event or need to book a seminar room for your student club? We offer a seamless and
+                        real-time experience for you. We are a student-built platform for students by students, which
+                        ensures that no opportunities are missed and all resources are being utilized to the fulles
+                    </p>
+                    <br>
+                    <p>
+                        Developed by students, for students, this platform ensures that no opportunity is missed and
+                        every resource is utilized to its full potential.
+                    </p>
+
+                    <div class="stats">
+                        <div class="sItem">
+                            <span class="sNumber">50+</span>
+                            <span class="sLabel">Weekly Events</span>
+                        </div>
+                        <div class="sItem">
+                            <span class="sNumber">15k+</span>
+                            <span class="sLabel">Active Students</span>
+                        </div>
+                        <div class="sItem">
+                            <span class="sNumber">100%</span>
+                            <span class="sLabel">Digital Booking</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="campusImage">
+                    <img src="campusImage.jpg" alt="University Campus">
+                </div>
+            </div>
+        </section>
+
+
+        <section class="feedback-section" id="contact">
+            <div class="feedback-container">
+
+                <div class="feedback-card">
+                    <div class="form-header">
+                        <h2>System Feedback</h2>
+                        <p>Your insights help us build a better campus experience.</p>
+                    </div>
+
+                    <form action="#" name="feedback" class="clean-form">
+                        <div class="input-row">
+                            <input type="text" placeholder="Full Name" required>
+                            <input type="email" placeholder="College Email" required>
+                        </div>
+
+                        <div class="rating-area">
+                            <span>Rate your experience:</span>
+                            <div class="stars">
+                                <input type="radio" name="r" id="s5"><label for="s5">★</label>
+                                <input type="radio" name="r" id="s4"><label for="s4">★</label>
+                                <input type="radio" name="r" id="s3"><label for="s3">★</label>
+                                <input type="radio" name="r" id="s2"><label for="s2">★</label>
+                                <input type="radio" name="r" id="s1"><label for="s1">★</label>
+                            </div>
+                        </div>
+
+                        <textarea placeholder="Tell us what's on your mind..." rows="4"></textarea>
+                        <button type="submit" class="btn-primary-form">Submit Feedback</button>
+                    </form>
+                </div>
+
+                <div class="contact-methods">
+                    <div class="method-box">
+                        <h3>Direct Email</h3>
+                        <p>For formal requests or official club documentation.</p>
+                        <a href="mailto:support@college.edu" class="email-link">support@college.edu →</a>
+                    </div>
+
+                    <div class="method-box">
+                        <h3>Help Desk</h3>
+                        <p>Technical issues with resource booking?</p>
+                        <a href="tel:6205901242" class="email-link">6205901242 →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="footer">
+            <footer class="main-footer">
+                <div class="footer-grid">
+                    <div class="footer-col">
+                        <div class="brand-footer">
+                            <span class="brand-accent">Uni</span>Event
+                        </div>
+                        <p class="footer-description">
+                            The official hub for campus life. Manage your events, book resources, and stay connected
+                            with
+                            the college community.
+                        </p>
+                        <div class="social-links">
+                            <a href="#" class="social-icon">Fb</a>
+                            <a href="#" class="social-icon">Tw</a>
+                            <a href="#" class="social-icon">In</a>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="#">All Events</a></li>
+                            <li><a href="#">Resource Booking</a></li>
+                            <li><a href="#">Campus Map</a></li>
+                            <li><a href="#">Student Portal</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h3>Contact Us</h3>
+                        <p>📍 University Main Square, Block B</p>
+                        <p>📞 +1 (234) 567-890</p>
+                        <p>✉️ support@unievent.edu</p>
+                    </div>
+                </div>
+
+                <div class="footer-bottom">
+                    <p>&copy; 2026 UniEvent Management System. All rights reserved.</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+
+
+
+
+
+    <script src="index.js"></script>
+</body>
+
+</html>

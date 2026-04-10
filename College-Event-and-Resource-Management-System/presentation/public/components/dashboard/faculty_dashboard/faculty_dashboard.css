@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: #333;
+    overflow: hidden;
+}
+
+/* Glassmorphism sidebar */
+.menu {
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-right: 1px solid rgba(255, 255, 255, 0.2) !important;
+    height: 100vh;
+    padding: 30px 20px !important;
+    color: white !important;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+}
+
+.menu h2 {
+    color: #fff !important;
+    font-size: 26px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+    margin-bottom: 5px !important;
+}
+
+.menu h3 {
+    font-size: 13px !important;
+    color: rgba(255, 255, 255, 0.7) !important;
+    margin-bottom: 40px !important;
+    font-weight: 400 !important;
+}
+
+.menu button {
+    width: 100%;
+    padding: 14px 20px !important;
+    margin-bottom: 12px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: white !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px !important;
+    text-align: left !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    cursor: pointer;
+    transition: all 0.3s ease !important;
+}
+
+.menu button:hover {
+    background: rgba(255, 255, 255, 0.2) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* Specifically target the active button mapped in PHP inline styles */
+.menu button[style*="background-color: #555"] {
+    background: linear-gradient(90deg, #ff7eb3 0%, #ff758c 100%) !important;
+    border: none !important;
+    box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4) !important;
+    color: white !important;
+}
+
+/* Display Area */
+.display {
+    background: rgba(244, 247, 246, 0.95) !important;
+    height: 100vh;
+    overflow-y: auto;
+    backdrop-filter: blur(20px);
+}
+
+/* Vibrant Navbar */
+.navbar {
+    background: rgba(255, 255, 255, 0.8) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(0,0,0,0.05) !important;
+    height: 80px !important;
+    padding: 0 40px !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.navbar .logo h4 {
+    font-size: 20px;
+    color: #2c3e50;
+    font-weight: 700;
+}
+
+.icon {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+    box-shadow: 0 4px 10px rgba(118, 75, 162, 0.3);
+    transition: transform 0.2s ease;
+}
+
+.icon h3 {
+    color: white !important;
+}
+
+.icon:hover {
+    transform: scale(1.05);
+}
+
+.badge {
+    background: #ff4757 !important;
+    border: 2px solid white !important;
+}
+
+/* Content Area */
+.content-area {
+    padding: 30px 40px !important;
+    background: transparent !important;
+}
+
+.content-area h2 {
+    color: #1e3c72;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* Cards */
+.card {
+    background: white !important;
+    border-radius: 16px !important;
+    border-top: none !important;
+    padding: 25px !important;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05) !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+
+.card h3 { color: #888 !important; font-weight: 600 !important; font-size: 14px !important; }
+.card .value { 
+    background: -webkit-linear-gradient(45deg, #1e3c72, #2a5298); 
+    -webkit-background-clip: text; 
+    -webkit-text-fill-color: transparent; 
+    font-size: 2.8rem !important;
+}
+
+/* Tables */
+table {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    border: none !important;
+    margin-top: 20px !important;
+    width: 100%;
+}
+
+th {
+    background: #f8f9fa !important;
+    color: #444 !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    font-size: 13px !important;
+    letter-spacing: 0.5px;
+    border: none !important;
+    padding: 15px 20px !important;
+}
+
+td {
+    border: none !important;
+    border-bottom: 1px solid #eee !important;
+    padding: 15px 20px !important;
+    color: #555 !important;
+    vertical-align: middle;
+}
+
+tr:last-child td {
+    border-bottom: none !important;
+}
+
+tr:hover td {
+    background-color: #fcfcfc !important;
+}
+
+/* Forms */
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    max-width: 800px;
+    margin-top: 20px;
+}
+
+form label {
+    color: #333 !important;
+    font-size: 14px !important;
+    margin-bottom: 8px !important;
+    display: block;
+    font-weight: 600 !important;
+}
+
+form input, form select, form textarea {
+    background: #f8f9fa !important;
+    border: 1px solid #e1e5eb !important;
+    padding: 12px 15px !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    transition: all 0.3s ease !important;
+    width: 100% !important;
+    margin-bottom: 15px !important;
+}
+
+form input:focus, form select:focus, form textarea:focus {
+    outline: none !important;
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2) !important;
+    background: white !important;
+}
+
+form button[type="submit"] {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    padding: 12px 25px !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 15px rgba(118, 75, 162, 0.3) !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    color: white !important;
+    border: none !important;
+    cursor: pointer;
+    width: auto !important;
+}
+
+form button[type="submit"]:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(118, 75, 162, 0.4) !important;
+}
+
+/* Action buttons in tables */
+button, .action-btn {
+    display: inline-block !important;
+    margin: 4px 2px !important;
+    text-decoration: none !important;
+    text-align: center !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    padding: 8px 15px !important;
+    transition: all 0.2s ease !important;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover, .action-btn:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1) !important;
+}

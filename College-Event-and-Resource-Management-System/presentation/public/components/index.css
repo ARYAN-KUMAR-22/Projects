@@ -1,0 +1,82 @@
+:root {
+    --primary: #2c3e50;
+    --accent: #3498db;
+    --faculty-accent: #8e44ad; /* Purple for Faculty */
+    --student-accent: #27ae60; /* Green for Students */
+}
+
+body { font-family: 'Segoe UI', sans-serif; margin: 0; background: #f4f7f6; }
+
+nav { 
+    background: var(--primary); color: white; padding: 1rem 2rem; 
+    display: flex; justify-content: space-between; align-items: center; 
+}
+
+.container { padding: 40px; }
+
+.grid { 
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; 
+}
+
+.card { 
+    background: white; padding: 25px; border-radius: 12px; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid var(--accent);
+}
+
+.faculty-theme .card { border-top-color: var(--faculty-accent); }
+
+.btn { 
+    background: var(--accent); color: white; border: none; 
+    padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 10px;
+}
+
+/* Organizer Specific Styling */
+.organizer-theme .badge {
+    background: #f39c12;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    vertical-align: middle;
+}
+
+.organizer-theme .card {
+    border-top: 5px solid #f39c12;
+}
+
+.btn-organizer {
+    background: #f39c12;
+    color: white;
+    transition: background 0.3s ease;
+}
+
+.btn-organizer:hover {
+    background: #e67e22;
+}
+
+/* Table Styling for Activity Section */
+.table-container {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 12px; border-bottom: 1px solid #eee; }
+th { color: #7f8c8d; font-size: 0.9rem; }
+
+.status {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+}
+.status.pending { background: #fff3cd; color: #856404; }
+.status.approved { background: #d4edda; color: #155724; }
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #2c3e50;
+    margin: 10px 0;
+}

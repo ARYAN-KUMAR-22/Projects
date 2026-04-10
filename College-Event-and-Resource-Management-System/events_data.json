@@ -1,0 +1,119 @@
+{
+  "featured_events": [
+    {
+      "id": 1,
+      "title": "Annual Tech Symposium 2026",
+      "type": "Hackathon",
+      "start_date": "2026-10-15",
+      "end_date": "2026-10-17",
+      "location": "KP Nautiyal Auditorium",
+      "description": "Explore the bleeding edge of AI, Quantum Computing, and software architecture with industry experts.",
+      "expected_attendance": 1000,
+      "poster_image": "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1600&q=80",
+      "background_image": "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      "id": 2,
+      "title": "Spring Cultural Fiesta",
+      "type": "Cultural",
+      "start_date": "2026-04-20",
+      "end_date": "2026-04-22",
+      "location": "Open Air Theatre (OAT)",
+      "description": "A vibrant 3-day celebration of global culture, music, dance, and unadulterated artistic expression.",
+      "expected_attendance": 1500,
+      "poster_image": "https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1600&q=80",
+      "background_image": "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      "id": 6,
+      "title": "Winter Music Festival",
+      "type": "Concert",
+      "start_date": "2026-12-10",
+      "end_date": "2026-12-11",
+      "location": "Main Grounds",
+      "description": "A magical evening under the stars featuring the best indie and electronic artists in the country.",
+      "expected_attendance": 2000,
+      "poster_image": "https://images.unsplash.com/photo-1470229722913-7c090be5c5b5?auto=format&fit=crop&w=1600&q=80",
+      "background_image": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1600&q=80"
+    }
+  ],
+  "event_cards": [
+    {
+      "id": 3,
+      "title": "Machine Learning Hands-on Workshop",
+      "type": "Workshop",
+      "start_date": "2026-05-10",
+      "end_date": "2026-05-10",
+      "location": "BTech Computer Lab 1",
+      "description": "Learn to build and deploy practical deep learning models using Python and PyTorch.",
+      "expected_attendance": 60,
+      "background_image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      "id": 4,
+      "title": "Inter-College Basketball Championship",
+      "type": "Sports",
+      "start_date": "2026-08-05",
+      "end_date": "2026-08-07",
+      "location": "Sports Complex Indoor Court",
+      "description": "The biggest sports rivalry returns. Come support the home team!",
+      "expected_attendance": 500,
+      "background_image": "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      "id": 5,
+      "title": "Shark Tank: Student Edition",
+      "type": "Seminar",
+      "start_date": "2026-06-15",
+      "end_date": "2026-06-15",
+      "location": "Chanakya Seminar Hall",
+      "description": "Pitch your disruptive startup ideas directly to angel investors.",
+      "expected_attendance": 200,
+      "background_image": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      "id": 7,
+      "title": "Full-Stack Web Development Bootcamp",
+      "type": "Workshop",
+      "start_date": "2026-07-20",
+      "end_date": "2026-07-22",
+      "location": "IT Lab 2",
+      "description": "A 3-day intensive bootcamp covering React, Node.js, and Postgres.",
+      "expected_attendance": 100,
+      "background_image": "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      "id": 8,
+      "title": "Annual National Debate",
+      "type": "Seminar",
+      "start_date": "2026-09-05",
+      "end_date": "2026-09-05",
+      "location": "Chanakya Seminar Hall",
+      "description": "Watch top universities go head to head in this intense parliamentary debate.",
+      "expected_attendance": 150,
+      "background_image": "https://images.unsplash.com/photo-1533038590840-1cde6e668a8f?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      "id": 9,
+      "title": "Next-Gen Robotics Exhibition",
+      "type": "Exhibition",
+      "start_date": "2026-11-20",
+      "end_date": "2026-11-21",
+      "location": "Engineering Block Atrium",
+      "description": "Interact with autonomous drones, rovers, and bipedal robots built by students.",
+      "expected_attendance": 800,
+      "background_image": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      "id": 10,
+      "title": "Mega Career Fair 2026",
+      "type": "Career Fair",
+      "start_date": "2026-03-01",
+      "end_date": "2026-03-02",
+      "location": "KP Nautiyal Auditorium",
+      "description": "Network with recruiters from Top 500 tech companies looking for interns and full-time hires.",
+      "expected_attendance": 2500,
+      "background_image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80"
+    }
+  ]
+}

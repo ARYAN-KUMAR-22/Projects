@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+    <div class="auth-card">
+        <div class="auth-header">
+            <h2>Login</h2>
+            <p>Welcome back to UniEvent</p>
+        </div>
+
+        <form action="../../../application/auth_controller.php" method="POST">
+            <input type="hidden" name="action" value="login">
+            <div class="input-group">
+                <label>Login As</label>
+                <select name="role" required>
+                    <option value="student">Student</option>
+                    <option value="organizer">Organizer</option>
+                    <option value="faculty">Faculty</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Email / ID</label>
+                <input type="text" name="email" placeholder="Enter your ID" required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Type your password" required>
+            </div>
+
+            <button type="submit" class="btn-auth">Sign In</button>
+        </form>
+
+        <div class="auth-footer">
+            Don't have an account? <a href="register.php">Register here</a>
+        </div>
+    </div>
+</body>
+
+</html>

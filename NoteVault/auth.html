@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NoteVault — Sign In</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      background: #06090f;
+      color: #f1f5f9;
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 3px;
+    }
+
+    /* LEFT PANEL */
+    .left {
+      width: 50%;
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 3em 3.5em;
+    }
+
+    .left-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0c1220 0%, #112240 40%, #0f1f3d 70%, #0c1220 100%);
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .35;
+    }
+
+    .orb1 {
+      width: 400px;
+      height: 400px;
+      background: #38bdf8;
+      top: -100px;
+      left: -100px;
+      animation: float1 8s ease-in-out infinite;
+    }
+
+    .orb2 {
+      width: 300px;
+      height: 300px;
+      background: #a78bfa;
+      bottom: -80px;
+      right: -80px;
+      animation: float2 10s ease-in-out infinite;
+    }
+
+    .orb3 {
+      width: 200px;
+      height: 200px;
+      background: #34d399;
+      bottom: 30%;
+      left: 10%;
+      animation: float1 7s ease-in-out infinite reverse;
+    }
+
+    @keyframes float1 {
+
+      0%,
+      100% {
+        transform: translate(0, 0)
+      }
+
+      50% {
+        transform: translate(20px, -30px)
+      }
+    }
+
+    @keyframes float2 {
+
+      0%,
+      100% {
+        transform: translate(0, 0)
+      }
+
+      50% {
+        transform: translate(-25px, 20px)
+      }
+    }
+
+    .left-content {
+      position: relative;
+      z-index: 1;
+      max-width: 400px;
+      width: 100%;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: .75em;
+      margin-bottom: 2.5em;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #38bdf8, #a78bfa);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4em;
+      box-shadow: 0 8px 32px rgba(56, 189, 248, .3);
+    }
+
+    .brand-name {
+      font-size: 1.4em;
+      font-weight: 800;
+      color: #f1f5f9;
+      letter-spacing: -.03em;
+    }
+
+    .brand-tag {
+      font-size: .7em;
+      color: #64748b;
+      font-weight: 400;
+    }
+
+    .left-headline {
+      font-size: 2.2em;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: .7em;
+      letter-spacing: -.04em;
+    }
+
+    .grad {
+      background: linear-gradient(135deg, #38bdf8, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .left-sub {
+      font-size: .88em;
+      color: #94a3b8;
+      line-height: 1.7;
+      margin-bottom: 2em;
+    }
+
+    .feat-list {
+      display: flex;
+      flex-direction: column;
+      gap: .6em;
+    }
+
+    .feat {
+      display: flex;
+      align-items: center;
+      gap: .65em;
+      font-size: .8em;
+      color: #94a3b8;
+    }
+
+    .feat-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .9em;
+      flex-shrink: 0;
+    }
+
+    .feat span:not(.feat-icon) {
+      line-height: 1.45;
+    }
+
+    .feat strong {
+      color: #e2e8f0;
+    }
+
+    .left-footer {
+      position: absolute;
+      bottom: 1.5em;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: .68em;
+      color: #334155;
+      z-index: 1;
+    }
+
+    /* RIGHT PANEL */
+    .right {
+      width: 50%;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2em;
+      background: #080d17;
+      border-left: 1px solid rgba(255, 255, 255, .05);
+    }
+
+    .form-card {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .form-header {
+      margin-bottom: 2em;
+    }
+
+    .form-title {
+      font-size: 1.5em;
+      font-weight: 800;
+      color: #f1f5f9;
+      margin-bottom: .3em;
+      letter-spacing: -.03em;
+    }
+
+    .form-sub {
+      font-size: .82em;
+      color: #64748b;
+    }
+
+    .form-sub a {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .form-sub a:hover {
+      text-decoration: underline;
+    }
+
+    .tab-row {
+      display: flex;
+      background: rgba(255, 255, 255, .04);
+      border-radius: 10px;
+      padding: 3px;
+      margin-bottom: 1.8em;
+      border: 1px solid rgba(255, 255, 255, .06);
+    }
+
+    .tab {
+      flex: 1;
+      padding: .5em;
+      text-align: center;
+      border-radius: 8px;
+      font-size: .82em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      color: #64748b;
+    }
+
+    .tab.active {
+      background: rgba(56, 189, 248, .12);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, .25);
+    }
+
+    .fg {
+      margin-bottom: .9em;
+    }
+
+    .fg label {
+      display: block;
+      font-size: .7em;
+      font-weight: 600;
+      color: #94a3b8;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      margin-bottom: .4em;
+    }
+
+    .fi {
+      width: 100%;
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 9px;
+      padding: .58em .85em;
+      color: #f1f5f9;
+      font-size: .85em;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    .fi:focus {
+      border-color: rgba(56, 189, 248, .5);
+    }
+
+    .fi::placeholder {
+      color: #475569;
+    }
+
+    .pw-wrap {
+      position: relative;
+    }
+
+    .pw-wrap .fi {
+      padding-right: 2.5em;
+    }
+
+    .pw-eye {
+      position: absolute;
+      right: .75em;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #475569;
+      cursor: pointer;
+      font-size: .9em;
+      transition: color .15s;
+    }
+
+    .pw-eye:hover {
+      color: #94a3b8;
+    }
+
+    .pw-strength {
+      height: 3px;
+      border-radius: 2px;
+      margin-top: .4em;
+      background: #1e293b;
+      overflow: hidden;
+    }
+
+    .pw-bar {
+      height: 100%;
+      border-radius: 2px;
+      width: 0%;
+      transition: width .3s, background .3s;
+    }
+
+    .pw-hint {
+      font-size: .62em;
+      color: #475569;
+      margin-top: .3em;
+    }
+
+    .row2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: .75em;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: .5em;
+      font-size: .78em;
+      color: #64748b;
+      margin-bottom: .9em;
+    }
+
+    .check-row input {
+      accent-color: #38bdf8;
+    }
+
+    .form-err {
+      font-size: .75em;
+      color: #f87171;
+      background: rgba(248, 113, 113, .08);
+      border: 1px solid rgba(248, 113, 113, .2);
+      border-radius: 7px;
+      padding: .45em .8em;
+      margin-bottom: .8em;
+      display: none;
+    }
+
+    .form-err.show {
+      display: block;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: .65em;
+      border-radius: 10px;
+      border: none;
+      font-family: 'Inter', sans-serif;
+      font-size: .9em;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: .3em;
+      background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      color: #06090f;
+      transition: all .2s;
+      letter-spacing: .01em;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 24px rgba(56, 189, 248, .35);
+    }
+
+    .btn-submit:active {
+      transform: none;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: .8em;
+      margin: 1.1em 0;
+      color: #334155;
+      font-size: .72em;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .demo-row {
+      display: flex;
+      gap: .5em;
+    }
+
+    .demo-btn {
+      flex: 1;
+      padding: .48em;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      background: rgba(255, 255, 255, .03);
+      color: #64748b;
+      font-size: .75em;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      transition: all .2s;
+      font-weight: 500;
+    }
+
+    .demo-btn:hover {
+      border-color: rgba(56, 189, 248, .3);
+      color: #38bdf8;
+    }
+
+    .avatar-row {
+      display: flex;
+      gap: .5em;
+      margin-bottom: .4em;
+      flex-wrap: wrap;
+    }
+
+    .av-opt {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      font-size: 1.1em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .15s, border-color .15s;
+      background: rgba(255, 255, 255, .06);
+    }
+
+    .av-opt:hover,
+    .av-opt.active {
+      transform: scale(1.15);
+      border-color: #38bdf8;
+    }
+
+    .avatar-label {
+      font-size: .68em;
+      color: #64748b;
+      margin-bottom: .4em;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LEFT -->
+  <div class="left">
+    <div class="left-bg"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="left-content">
+      <div class="brand-mark">
+        <div class="brand-icon">📒</div>
+        <div>
+          <div class="brand-name">NoteVault</div>
+          <div class="brand-tag">Your personal knowledge base</div>
+        </div>
+      </div>
+      <div class="left-headline">
+        Capture ideas,<br><span class="grad">never lose them</span>
+      </div>
+      <p class="left-sub">A premium personal notes app with notebooks, custom tags, priority levels, templates, and
+        everything you need to organize your mind.</p>
+      <div class="feat-list">
+        <div class="feat">
+          <div class="feat-icon" style="background:rgba(56,189,248,.12);color:#38bdf8">📓</div>
+          <span><strong>Notebooks</strong> — organize notes in folders</span>
+        </div>
+        <div class="feat">
+          <div class="feat-icon" style="background:rgba(167,139,250,.12);color:#a78bfa">🏷️</div><span><strong>Custom
+              Tags</strong> — create your own tagging system</span>
+        </div>
+        <div class="feat">
+          <div class="feat-icon" style="background:rgba(251,191,36,.12);color:#fbbf24">⭐</div><span><strong>Star &amp;
+              Priority</strong> — mark what matters most</span>
+        </div>
+        <div class="feat">
+          <div class="feat-icon" style="background:rgba(52,211,153,.12);color:#34d399">🔒</div>
+          <span><strong>Multi-user</strong> — each account has private data</span>
+        </div>
+        <div class="feat">
+          <div class="feat-icon" style="background:rgba(251,146,60,.12);color:#fb923c">🗂️</div><span><strong>Archive
+              &amp; Trash</strong> — safe soft-delete with restore</span>
+        </div>
+        <div class="feat">
+          <div class="feat-icon" style="background:rgba(244,114,182,.12);color:#f472b6">⚡</div>
+          <span><strong>Templates</strong> — quick-start common note types</span>
+        </div>
+      </div>
+    </div>
+    <div class="left-footer">Built with ♥ — All data stored locally in your browser</div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <div class="form-card">
+      <div class="form-header">
+        <div class="form-title" id="form-title">Welcome back</div>
+        <div class="form-sub" id="form-sub">Don't have an account? <a href="#" onclick="showRegister()">Create one</a>
+        </div>
+      </div>
+
+      <div class="tab-row">
+        <div class="tab active" id="tab-login" onclick="showLogin()">Sign In</div>
+        <div class="tab" id="tab-reg" onclick="showRegister()">Register</div>
+      </div>
+
+      <div class="form-err" id="form-err"></div>
+
+      <!-- LOGIN FORM -->
+      <div id="login-form">
+        <div class="fg"><label>Username</label><input class="fi" id="l-user" placeholder="your_username"
+            autocomplete="username"></div>
+        <div class="fg">
+          <label>Password</label>
+          <div class="pw-wrap">
+            <input class="fi" id="l-pass" type="password" placeholder="••••••••" autocomplete="current-password">
+            <button class="pw-eye" onclick="togglePw('l-pass',this)">👁</button>
+          </div>
+        </div>
+        <div class="check-row"><input type="checkbox" id="remember"><label for="remember">Remember me</label></div>
+        <button class="btn-submit" onclick="doLogin()">Sign In →</button>
+        <div class="divider">or try a demo</div>
+        <div class="demo-row">
+          <button class="demo-btn" onclick="demoLogin('alice')">👩 Alice</button>
+          <button class="demo-btn" onclick="demoLogin('bob')">👦 Bob</button>
+        </div>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div id="reg-form" style="display:none">
+        <div class="row2">
+          <div class="fg"><label>First Name</label><input class="fi" id="r-fname" placeholder="Jane"></div>
+          <div class="fg"><label>Last Name</label><input class="fi" id="r-lname" placeholder="Doe"></div>
+        </div>
+        <div class="fg"><label>Username</label><input class="fi" id="r-user" placeholder="jane_doe"
+            oninput="checkUsername()"></div>
+        <div class="fg">
+          <label>Password</label>
+          <div class="pw-wrap">
+            <input class="fi" id="r-pass" type="password" placeholder="Min 6 characters" oninput="checkStrength()"
+              autocomplete="new-password">
+            <button class="pw-eye" onclick="togglePw('r-pass',this)">👁</button>
+          </div>
+          <div class="pw-strength">
+            <div class="pw-bar" id="pw-bar"></div>
+          </div>
+          <div class="pw-hint" id="pw-hint">Enter a password</div>
+        </div>
+        <div class="fg">
+          <label>Confirm Password</label>
+          <div class="pw-wrap">
+            <input class="fi" id="r-pass2" type="password" placeholder="Repeat password" autocomplete="new-password">
+            <button class="pw-eye" onclick="togglePw('r-pass2',this)">👁</button>
+          </div>
+        </div>
+        <div class="fg">
+          <div class="avatar-label">Choose Avatar</div>
+          <div class="avatar-row" id="av-row"></div>
+        </div>
+        <button class="btn-submit" onclick="doRegister()">Create Account →</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const AVATARS = ['🧑', '👩', '👦', '🧔', '👱', '🧕', '👨‍💻', '👩‍💻', '🦊', '🐺', '🐱', '🐸'];
+    let selAvatar = AVATARS[0];
+    const avRow = document.getElementById('av-row');
+    AVATARS.forEach(a => {
+      const d = document.createElement('div');
+      d.className = 'av-opt' + (a === selAvatar ? ' active' : '');
+      d.textContent = a;
+      d.onclick = () => { document.querySelectorAll('.av-opt').forEach(x => x.classList.remove('active')); d.classList.add('active'); selAvatar = a; };
+      avRow.appendChild(d);
+    });
+
+    function showLogin() {
+      document.getElementById('login-form').style.display = '';
+      document.getElementById('reg-form').style.display = 'none';
+      document.getElementById('tab-login').classList.add('active');
+      document.getElementById('tab-reg').classList.remove('active');
+      document.getElementById('form-title').textContent = 'Welcome back';
+      document.getElementById('form-sub').innerHTML = 'Don\'t have an account? <a href="#" onclick="showRegister()">Create one</a>';
+      clearErr();
+    }
+    function showRegister() {
+      document.getElementById('login-form').style.display = 'none';
+      document.getElementById('reg-form').style.display = '';
+      document.getElementById('tab-login').classList.remove('active');
+      document.getElementById('tab-reg').classList.add('active');
+      document.getElementById('form-title').textContent = 'Create account';
+      document.getElementById('form-sub').innerHTML = 'Already have one? <a href="#" onclick="showLogin()">Sign in</a>';
+      clearErr();
+    }
+    function clearErr() { const e = document.getElementById('form-err'); e.classList.remove('show'); e.textContent = ''; }
+    function showErr(msg) { const e = document.getElementById('form-err'); e.textContent = msg; e.classList.add('show'); }
+
+    function togglePw(id, btn) { const el = document.getElementById(id); el.type = el.type === 'password' ? 'text' : 'password'; btn.textContent = el.type === 'password' ? '👁' : '🙈'; }
+
+    // Simple hash (base64+salt for localStorage – not cryptographic)
+    function hashPw(pw) { return btoa(unescape(encodeURIComponent('NV$' + pw + '_vault'))); }
+
+    function getUsers() { return JSON.parse(localStorage.getItem('nv_users') || '[]'); }
+    function saveUsers(u) { localStorage.setItem('nv_users', JSON.stringify(u)); }
+    function setSession(user) { localStorage.setItem('nv_session', JSON.stringify({ id: user.id, username: user.username, name: user.name, avatar: user.avatar, loginAt: new Date().toISOString() })); }
+
+    function doLogin() {
+      clearErr();
+      const username = document.getElementById('l-user').value.trim().toLowerCase();
+      const password = document.getElementById('l-pass').value;
+      if (!username || !password) { showErr('Please fill in all fields'); return; }
+      const users = getUsers();
+      const user = users.find(u => u.username === username);
+      if (!user || user.passwordHash !== hashPw(password)) { showErr('Invalid username or password'); return; }
+      setSession(user);
+      window.location.href = 'app.html';
+    }
+
+    function doRegister() {
+      clearErr();
+      const fname = document.getElementById('r-fname').value.trim();
+      const lname = document.getElementById('r-lname').value.trim();
+      const username = document.getElementById('r-user').value.trim().toLowerCase();
+      const pass = document.getElementById('r-pass').value;
+      const pass2 = document.getElementById('r-pass2').value;
+      if (!fname || !username || !pass) { showErr('Please fill all required fields'); return; }
+      if (pass.length < 6) { showErr('Password must be at least 6 characters'); return; }
+      if (pass !== pass2) { showErr('Passwords do not match'); return; }
+      if (!/^[a-z0-9_]{3,20}$/.test(username)) { showErr('Username: 3-20 chars, letters/numbers/underscore only'); return; }
+      const users = getUsers();
+      if (users.find(u => u.username === username)) { showErr('Username already taken'); return; }
+      const user = { id: 'u_' + Date.now(), name: fname + (lname ? ' ' + lname : ''), username, passwordHash: hashPw(pass), avatar: selAvatar, createdAt: new Date().toISOString() };
+      users.push(user);
+      saveUsers(users);
+      // Seed demo data for new user
+      seedUserData(user.id);
+      setSession(user);
+      window.location.href = 'app.html';
+    }
+
+    function demoLogin(who) {
+      clearErr();
+      const demos = {
+        alice: { id: 'demo_alice', name: 'Alice Smith', username: 'alice', avatar: '👩', passwordHash: hashPw('demo123') },
+        bob: { id: 'demo_bob', name: 'Bob Johnson', username: 'bob', avatar: '👦', passwordHash: hashPw('demo123') }
+      };
+      const user = demos[who];
+      const users = getUsers();
+      if (!users.find(u => u.id === user.id)) {
+        users.push({ ...user, createdAt: new Date().toISOString() });
+        saveUsers(users);
+        seedUserData(user.id);
+      }
+      setSession(user);
+      window.location.href = 'app.html';
+    }
+
+    function seedUserData(userId) {
+      const key = 'nv_data_' + userId;
+      if (localStorage.getItem(key)) return;
+      const now = new Date().toISOString();
+      const tid1 = 't_' + Date.now() + '1', tid2 = 't_' + Date.now() + '2', tid3 = 't_' + Date.now() + '3';
+      const nb1 = 'nb_' + Date.now() + '1';
+      localStorage.setItem(key, JSON.stringify({
+        notebooks: [{ id: nb1, name: 'Getting Started', color: '#38bdf8', icon: '🚀' }],
+        tags: [{ id: tid1, name: 'important', color: '#f87171' }, { id: tid2, name: 'idea', color: '#fbbf24' }, { id: tid3, name: 'reference', color: '#34d399' }],
+        notes: [
+          { id: 'n1', title: 'Welcome to NoteVault! 🎉', content: 'This is your personal notes app.\n\n✅ Create notes with different sizes\n✅ Organize in notebooks\n✅ Tag everything\n✅ Star important notes\n✅ Set priorities\n✅ Archive or trash notes\n✅ Use templates for quick notes\n\nPress Ctrl+N to create a new note!', color: 'cyan', size: 'medium', priority: 'high', starred: true, archived: false, deleted: false, notebookId: nb1, tagIds: [tid1], dueDate: '', createdAt: now, updatedAt: now },
+          { id: 'n2', title: 'Keyboard Shortcuts', content: 'Ctrl + N     → New note\nCtrl + S     → Save note\nCtrl + F     → Focus search\nCtrl + /     → Toggle sidebar\nEscape       → Close modal\n\nIn note card:\n  ⭐ → Star/unstar\n  ⤢ → Expand\n  ✏ → Edit\n  🗑 → Trash', color: 'purple', size: 'small', priority: 'medium', starred: false, archived: false, deleted: false, notebookId: nb1, tagIds: [tid3], dueDate: '', createdAt: now, updatedAt: now },
+          { id: 'n3', title: 'My First Idea', content: 'This could be something amazing...\n\nWrite your ideas here and build on them over time.', color: 'yellow', size: 'small', priority: 'low', starred: false, archived: false, deleted: false, notebookId: '', tagIds: [tid2], dueDate: '', createdAt: now, updatedAt: now },
+        ]
+      }));
+    }
+
+    function checkStrength() {
+      const pw = document.getElementById('r-pass').value;
+      const bar = document.getElementById('pw-bar');
+      const hint = document.getElementById('pw-hint');
+      let score = 0;
+      if (pw.length >= 6) score++;
+      if (pw.length >= 10) score++;
+      if (/[A-Z]/.test(pw)) score++;
+      if (/[0-9]/.test(pw)) score++;
+      if (/[^A-Za-z0-9]/.test(pw)) score++;
+      const colors = ['#f87171', '#f87171', '#fbbf24', '#34d399', '#34d399'];
+      const labels = ['Too short', 'Weak', 'Fair', 'Strong', 'Very strong'];
+      if (!pw) { bar.style.width = '0%'; hint.textContent = 'Enter a password'; return; }
+      bar.style.width = (score * 20) + '%';
+      bar.style.background = colors[score - 1] || '#f87171';
+      hint.textContent = labels[score - 1] || 'Too short';
+    }
+
+    function checkUsername() {
+      const u = document.getElementById('r-user').value.trim().toLowerCase();
+      if (!u) return;
+      const users = getUsers();
+      const taken = users.find(x => x.username === u);
+      document.getElementById('r-user').style.borderColor = taken ? 'rgba(248,113,113,.5)' : 'rgba(52,211,153,.4)';
+    }
+
+    // Check existing session — only redirect if session is valid (has an id)
+    window.addEventListener('load', () => {
+      try {
+        const raw = localStorage.getItem('nv_session');
+        const sess = raw ? JSON.parse(raw) : null;
+        if (sess && sess.id) { window.location.href = 'app.html'; }
+      } catch (e) {
+        // Corrupted session — clear it so user can log in fresh
+        localStorage.removeItem('nv_session');
+      }
+    });
+
+    // Enter key support
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        if (document.getElementById('reg-form').style.display === 'none') doLogin();
+        else doRegister();
+      }
+    });
+  </script>
+</body>
+
+</html>
