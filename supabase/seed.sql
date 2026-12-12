@@ -1,0 +1,1 @@
+-- No seed data: the app creates everything through sign-up.

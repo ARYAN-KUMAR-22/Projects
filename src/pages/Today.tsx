@@ -22,6 +22,10 @@ export default function Today() {
         <Card className="accent"><h2>Start with the check-in</h2><p>About 5 minutes. It shows which areas to focus on and personalises your plan.</p>
           <a className="btn primary" href="#check">Take the check-in</a></Card>
       )}
+      {currentWeek(s) >= 6 && !latest(s, 'sus') && (
+        <Card className="accent"><h2>Tell us how Saathi works for you</h2><p>10 quick statements about the app, about 2 minutes.</p>
+          <a className="btn primary" href="#feedback">Give feedback</a></Card>
+      )}
       <Card>
         <h2>Today's step</h2>
         {next ? (

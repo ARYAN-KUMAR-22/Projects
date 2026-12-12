@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { INSTRUMENTS, SCREENING_ORDER, type InstrumentId } from '../data/instruments';
-import { risk, total } from '../lib/scoring';
+import { risk, storedTotal } from '../lib/scoring';
 import { uid, useStore } from '../lib/store';
 import { useT } from '../lib/i18n';
 import { Bar, Card } from '../ui';
@@ -24,7 +24,7 @@ export default function Screening() {
     const r = risk(ans);
     set(s => ({
       ...s,
-      assessments: [...s.assessments, ...SCREENING_ORDER.map(k => ({ id: uid(), instrument: k, items: ans[k]!, total: total(ans[k]!), takenAt: now }))],
+      assessments: [...s.assessments, ...SCREENING_ORDER.map(k => ({ id: uid(), instrument: k, items: ans[k]!, total: storedTotal(k, ans[k]!), takenAt: now }))],
       riskFlags: r.flagged ? [...s.riskFlags, { id: uid(), createdAt: now, reasons: r.reasons }] : s.riskFlags,
     }));
     location.hash = r.flagged ? 'safety' : 'results';

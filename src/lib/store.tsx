@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { InstrumentId } from '../data/instruments';
 
 export type Lang = 'en' | 'hi';
@@ -16,17 +16,21 @@ export interface Thought {
   evidenceFor: string; evidenceAgainst: string; balanced: string; beliefAfter: number;
 }
 export interface Prediction { id: string; createdAt: string; plan: string; prediction: string; likelihood: number; result: string; learned: string }
-export interface LadderStep { id: string; situation: string; fear: number; tries: { at: string; before: number; after: number }[] }
+export interface LadderTry { id: string; at: string; before: number; after: number }
+export interface LadderStep { id: string; situation: string; fear: number; tries: LadderTry[] }
 export interface Practice { id: string; createdAt: string; type: 'speech' | 'eye' | 'breathing'; durationS: number; wpm?: number; fillers?: number; rounds?: number; comfort?: number }
 export interface DiaryEntry { mood: number; anxiety: number; sleepHours: number; exerciseMin: number; note: string }
 export interface RiskFlag { id: string; createdAt: string; reasons: string[] }
 
 export interface State {
-  version: 1;
+  version: 2;
   lang: Lang;
   consentAt?: string;
+  advisorConsent?: boolean;
   participantCode?: string;
   startedAt?: string;
+  /** Supabase user this device's data belongs to, once signed in. */
+  ownerId?: string;
   assessments: Assessment[];
   taskLogs: Record<string, TaskLog>;
   thoughts: Thought[];
@@ -38,44 +42,68 @@ export interface State {
 }
 
 export const emptyState = (): State => ({
-  version: 1, lang: 'en', assessments: [], taskLogs: {}, thoughts: [], predictions: [],
+  version: 2, lang: 'en', assessments: [], taskLogs: {}, thoughts: [], predictions: [],
   ladder: [], practice: [], diary: {}, riskFlags: [],
 });
 
 const KEY = 'saathi.v1';
 
-/**
- * Storage backend. The pilot build swaps LocalBackend for a Supabase backend
- * (see supabase/schema.sql) that writes the same records under the participant code.
- */
-export interface Backend { load(): State; save(s: State): void; clear(): void }
+export const uid = (): string =>
+  typeof crypto !== 'undefined' && 'randomUUID' in crypto
+    ? crypto.randomUUID()
+    : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+        const r = (Math.random() * 16) | 0;
+        return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+      });
 
-export const LocalBackend: Backend = {
-  load() {
-    try {
-      const raw = localStorage.getItem(KEY);
-      return raw ? { ...emptyState(), ...JSON.parse(raw) } : emptyState();
-    } catch { return emptyState(); }
-  },
-  save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* storage unavailable */ } },
-  clear() { try { localStorage.removeItem(KEY); } catch { /* ignore */ } },
-};
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const fixId = <T extends { id: string }>(x: T): T => (UUID.test(x.id) ? x : { ...x, id: uid() });
 
-export const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+/** Upgrade data saved by earlier versions: database-ready ids, ids on ladder tries. */
+export function migrate(raw: Partial<State> & Record<string, unknown>): State {
+  const s = { ...emptyState(), ...raw } as State;
+  return {
+    ...s,
+    version: 2,
+    assessments: s.assessments.map(fixId),
+    thoughts: s.thoughts.map(fixId),
+    predictions: s.predictions.map(fixId),
+    practice: s.practice.map(fixId),
+    riskFlags: s.riskFlags.map(fixId),
+    ladder: s.ladder.map(l => fixId({ ...l, tries: (l.tries ?? []).map(t => fixId({ ...t, id: (t as LadderTry).id ?? '' })) })),
+  };
+}
+
+export function loadLocal(): State {
+  try {
+    const raw = localStorage.getItem(KEY);
+    return raw ? migrate(JSON.parse(raw)) : emptyState();
+  } catch { return emptyState(); }
+}
+function saveLocal(s: State) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* storage unavailable */ } }
+function clearLocal() { try { localStorage.removeItem(KEY); } catch { /* ignore */ } }
+
 export const today = (d = new Date()) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-export const participantCode = () => 'P-' + Math.random().toString(36).slice(2, 7).toUpperCase();
+export const participantCode = () => {
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes = new Uint8Array(6);
+  crypto.getRandomValues(bytes);
+  return 'P-' + Array.from(bytes, b => A[b % A.length]).join('');
+};
 
-type Ctx = { s: State; set: (fn: (s: State) => State) => void; reset: () => void };
+type Ctx = { s: State; set: (fn: (s: State) => State) => void; replace: (s: State) => void; reset: () => void };
 const StoreCtx = createContext<Ctx | null>(null);
 
-export function StoreProvider({ children, backend = LocalBackend }: { children: ReactNode; backend?: Backend }) {
-  const [s, setS] = useState<State>(() => backend.load());
-  useEffect(() => { backend.save(s); }, [s, backend]);
+export function StoreProvider({ children }: { children: ReactNode }) {
+  const [s, setS] = useState<State>(loadLocal);
+  useEffect(() => { saveLocal(s); }, [s]);
   useEffect(() => { document.documentElement.lang = s.lang; }, [s.lang]);
-  const set = (fn: (s: State) => State) => setS(prev => fn(prev));
-  const reset = () => { backend.clear(); setS(emptyState()); };
-  return <StoreCtx.Provider value={{ s, set, reset }}>{children}</StoreCtx.Provider>;
+  const set = useCallback((fn: (s: State) => State) => setS(prev => fn(prev)), []);
+  const replace = useCallback((next: State) => setS(next), []);
+  const reset = useCallback(() => { clearLocal(); setS(emptyState()); }, []);
+  const value = useMemo(() => ({ s, set, replace, reset }), [s, set, replace, reset]);
+  return <StoreCtx.Provider value={value}>{children}</StoreCtx.Provider>;
 }
 
 export function useStore(): Ctx {

@@ -108,7 +108,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .rating input { width: 100%; accent-color: var(--ind); height: 32px; }
 .field { margin: 10px 0; }
 .field label, .logform > label { display: block; font-weight: 600; margin-bottom: 4px; }
-input[type=text], input[type=number], textarea, select { font: 16px Manrope, 'Noto Sans Devanagari', sans-serif; width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); min-height: 44px; }
+input[type=text], input[type=number], input[type=email], input[type=password], textarea, select { font: 16px Manrope, 'Noto Sans Devanagari', sans-serif; width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); min-height: 44px; }
 select { width: auto; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chips button { font-size: 14px; min-height: 40px; padding: 6px 12px; }
@@ -143,3 +143,12 @@ select { width: auto; }
 .timer { font: 700 22px Outfit, sans-serif; font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-motion: reduce) { .orb.grow, .orb.shrink, .stage { transition: none; } }
+
+/* Sync status badge */
+.sync { margin-left: auto; min-height: 36px; padding: 6px 12px; font-size: 13px; background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.3); gap: 8px; }
+.sync .dot2 { width: 9px; height: 9px; border-radius: 50%; background: #c9c5f5; flex: none; }
+.sync.synced .dot2 { background: #5fd3a8; }
+.sync.syncing .dot2, .sync.loading .dot2 { background: #ffd36b; }
+.sync.error .dot2, .sync.offline .dot2 { background: #ff7a5c; }
+.scroll { overflow-x: auto; }
+@media (max-width: 600px) { .sync { margin-left: 0; } }

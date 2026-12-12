@@ -60,7 +60,7 @@ function Step({ st }: { st: LadderStep }) {
           <Rating id={`${st.id}-b`} label="Nervousness before (0–10)" value={b} onChange={setB} />
           <Rating id={`${st.id}-a`} label="Nervousness after (0–10)" value={a} onChange={setA} />
           <div className="row">
-            <button className="primary" onClick={() => { upd(l => ({ ...l, tries: [...l.tries, { at: new Date().toISOString(), before: b, after: a }] })); setOpen(false); }}>Save</button>
+            <button className="primary" onClick={() => { upd(l => ({ ...l, tries: [...l.tries, { id: uid(), at: new Date().toISOString(), before: b, after: a }] })); setOpen(false); }}>Save</button>
             <button className="ghost" onClick={() => setOpen(false)}>Cancel</button>
           </div>
         </div>

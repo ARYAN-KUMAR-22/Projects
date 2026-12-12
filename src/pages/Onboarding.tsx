@@ -26,6 +26,7 @@ export default function Onboarding() {
   const { s, set } = useStore();
   const t = useT();
   const [agree, setAgree] = useState(false);
+  const [advisor, setAdvisor] = useState(false);
   return (
     <main className="main narrow">
       <h1>{t('consentTitle')}</h1>
@@ -40,8 +41,12 @@ export default function Onboarding() {
           <input type="checkbox" checked={agree} onChange={e => setAgree(e.target.checked)} />
           <span>{t('consentAgree')}</span>
         </label>
+        <label className="check">
+          <input type="checkbox" checked={advisor} onChange={e => setAdvisor(e.target.checked)} />
+          <span>{s.lang === 'hi' ? '(वैकल्पिक) अगर मेरे उत्तर बताते हैं कि मुझे सहायता चाहिए, तो अध्ययन के क्लिनिकल सलाहकार मुझसे संपर्क कर सकते हैं।' : '(Optional) The study\'s clinical advisor may contact me if my answers suggest I need support.'}</span>
+        </label>
         <button className="primary" disabled={!agree} onClick={() => {
-          set(x => ({ ...x, consentAt: new Date().toISOString(), participantCode: participantCode(), startedAt: new Date().toISOString() }));
+          set(x => ({ ...x, advisorConsent: advisor, consentAt: new Date().toISOString(), participantCode: participantCode(), startedAt: new Date().toISOString() }));
           location.hash = 'check';
         }}>{t('start')}</button>
       </Card>

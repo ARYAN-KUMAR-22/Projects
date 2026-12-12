@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { focusWeeks, gad7Severity, maxScore, phq9Severity, profileSeverity, risk, score } from './scoring';
+import { susScore, focusWeeks, gad7Severity, maxScore, phq9Severity, profileSeverity, risk, score } from './scoring';
 
 describe('maximum scores', () => {
   it('match the published ranges', () => {
@@ -59,5 +59,14 @@ describe('focusWeeks()', () => {
   });
   it('puts speaking weeks first when communication difficulty is higher', () => {
     expect(focusWeeks(5, 20)[0]).toBe(4);
+  });
+});
+
+describe('SUS', () => {
+  it('scores the published examples', () => {
+    expect(susScore([4, 0, 4, 0, 4, 0, 4, 0, 4, 0])).toBe(100);
+    expect(susScore([0, 4, 0, 4, 0, 4, 0, 4, 0, 4])).toBe(0);
+    expect(susScore([2, 2, 2, 2, 2, 2, 2, 2, 2, 2])).toBe(50);
+    expect(susScore([3, 1, 3, 1, 3, 1, 3, 1, 3, 1])).toBe(75);
   });
 });

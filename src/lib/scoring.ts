@@ -45,7 +45,26 @@ export function profileSeverity(t: number, max: number): [Severity, string] {
   return ['low', 'Low difficulty'];
 }
 
+/**
+ * SUS raw points (0–40): answers are stored as 0–4 (strongly disagree … strongly agree).
+ * Odd-numbered statements score the answer, even-numbered ones score 4 minus the answer.
+ */
+export function susRaw(items: number[]): number {
+  return items.reduce((s, v, i) => s + (i % 2 === 0 ? v : 4 - v), 0);
+}
+/** SUS on its usual 0–100 scale. */
+export const susScore = (items: number[]) => susRaw(items) * 2.5;
+
+/** Value stored in the database's total column (an integer). */
+export function storedTotal(id: InstrumentId, items: number[]): number {
+  return id === 'sus' ? susRaw(items) : total(items);
+}
+
 export function score(id: InstrumentId, items: number[]): Score {
+  if (id === 'sus') {
+    const v = susScore(items);
+    return { instrument: id, total: v, max: 100, severity: v >= 68 ? 'low' : 'moderate', label: v >= 68 ? 'Above average usability' : 'Below average usability' };
+  }
   const t = total(items);
   const max = maxScore(id);
   const [severity, label] =

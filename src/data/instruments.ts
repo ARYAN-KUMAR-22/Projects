@@ -7,7 +7,7 @@
 // To add Mini-SPIN / SPIN / LSAS, obtain the licence first, then add an entry
 // with `validated: true` and its published scoring.
 
-export type InstrumentId = 'gad7' | 'phq9' | 'social' | 'comm';
+export type InstrumentId = 'gad7' | 'phq9' | 'social' | 'comm' | 'sus';
 
 export interface Instrument {
   id: InstrumentId;
@@ -23,7 +23,7 @@ export interface Instrument {
 const OFTEN = ['Not at all', 'Several days', 'More than half the days', 'Nearly every day'];
 const FREQ = ['Never', 'Rarely', 'Sometimes', 'Often', 'Always'];
 
-export const INSTRUMENTS: Record<InstrumentId, Instrument> = {
+export const INSTRUMENTS = {
   social: {
     id: 'social',
     name: 'Social confidence profile',
@@ -98,6 +98,30 @@ export const INSTRUMENTS: Record<InstrumentId, Instrument> = {
       'Thoughts that you would be better off dead or of hurting yourself in some way',
     ],
   },
+} as Record<InstrumentId, Instrument>;
+
+// System Usability Scale (Brooke, 1996), free to use with attribution; "system" reads "app".
+// Asked once at week 6 of the pilot, not part of the check-in.
+INSTRUMENTS.sus = {
+  id: 'sus',
+  name: 'System Usability Scale',
+  short: 'SUS',
+  prompt: 'How much do you agree with each statement about Saathi?',
+  options: ['Strongly disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly agree'],
+  validated: true,
+  source: 'Brooke, 1996',
+  items: [
+    'I think that I would like to use this app frequently.',
+    'I found the app unnecessarily complex.',
+    'I thought the app was easy to use.',
+    'I think that I would need the support of a technical person to be able to use this app.',
+    'I found the various functions in this app were well integrated.',
+    'I thought there was too much inconsistency in this app.',
+    'I would imagine that most people would learn to use this app very quickly.',
+    'I found the app very cumbersome to use.',
+    'I felt very confident using the app.',
+    'I needed to learn a lot of things before I could get going with this app.',
+  ],
 };
 
 export const SCREENING_ORDER: InstrumentId[] = ['social', 'comm', 'gad7', 'phq9'];

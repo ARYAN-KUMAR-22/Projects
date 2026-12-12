@@ -28,7 +28,7 @@ See the project plan's reference list, in particular Clark & Wells (1995), Spitz
 ## 2. Overall description
 
 ### 2.1 Product perspective
-A single-page React application with an optional Supabase backend. The current build stores data on the device; the pilot build stores data in PostgreSQL with row-level security.
+A single-page React progressive web app backed by Supabase (PostgreSQL, Auth, Edge Functions). Data is saved on the device first and synced to the participant's account; without Supabase settings the app runs in local-only mode.
 
 ### 2.2 User classes
 | User | Description | Main needs |
@@ -110,6 +110,9 @@ Priority: **M** must, **S** should, **C** could.
 | FR-31 | The system shall export the user's data as CSV and JSON identified only by participant code. | M |
 | FR-32 | The system shall delete all of the user's data on request after confirmation. | M |
 | FR-33 | The researcher dashboard shall show anonymised assessments and engagement only. | M (pilot) |
+| FR-34 | Participants shall sign in with email and password; data shall sync across devices and survive offline use. | M |
+| FR-35 | Signing out shall remove the participant's data from the device. | M |
+| FR-36 | The app shall ask the System Usability Scale once from week 6. | M (pilot) |
 
 ## 4. Non-functional requirements
 | ID | Category | Requirement |
@@ -147,3 +150,8 @@ See `supabase/schema.sql`. Main entities: participants, assessments, task_logs, 
 | Mark task done | Task struck through, counts update on home | End-to-end, passing |
 | Speaking: 65 words in 30 s | 130 wpm | Automated, passing |
 | 400 px wide screen | No sideways scrolling on any page | End-to-end, passing |
+| Participant B reads or writes A's rows | Refused by row-level security | SQL test, passing |
+| Participant deletes a risk flag | Refused | SQL test, passing |
+| Researcher functions called by a participant | Refused | SQL test, passing |
+| Device state uploaded, restored on a new device, nothing re-sent | Identical data, zero writes | Integration test on PostgreSQL, passing |
+| Advisor alert only with consent, code only | One email / none | Deno test, passing |
